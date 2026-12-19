@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Основная тема приложения -->
+    <style name="Theme.SunNotes"
+        parent="Theme.MaterialComponents.Light.NoActionBar">
+
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryVariant">@color/primary_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+
+        <item name="colorSecondary">@color/primary</item>
+        <item name="colorOnSecondary">@color/white</item>
+
+        <item name="android:windowBackground">@color/background</item>
+
+        <item name="android:statusBarColor">@color/primary_dark</item>
+        <item name="android:navigationBarColor">@color/primary_dark</item>
+
+    </style>
+
+    <!-- Тема экрана MotionLayout -->
+    <style name="Theme.SunNotes.Splash"
+        parent="Theme.SunNotes">
+
+        <item name="android:windowBackground">@color/primary</item>
+
+        <item name="android:statusBarColor">@color/primary</item>
+        <item name="android:navigationBarColor">@color/primary</item>
+
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+
+    </style>
+
+    <!-- Системный стартовый экран -->
+    <style name="Theme.SunNotes.Starting"
+        parent="Theme.SplashScreen">
+
+        <item name="windowSplashScreenBackground">
+            @color/primary
+        </item>
+
+        <item name="windowSplashScreenAnimatedIcon">
+            @drawable/ic_sun_splash
+        </item>
+
+        <item name="postSplashScreenTheme">
+            @style/Theme.SunNotes.Splash
+        </item>
+
+    </style>
+
+</resources>

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MotionScene
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:motion="http://schemas.android.com/apk/res-auto">
+
+    <!-- Параметры перехода -->
+    <Transition
+        motion:constraintSetStart="@+id/start"
+        motion:constraintSetEnd="@+id/end"
+        motion:duration="2000"
+        motion:motionInterpolator="easeInOut">
+
+        <KeyFrameSet>
+
+            <!-- Название появляется после начала анимации -->
+            <KeyAttribute
+                motion:motionTarget="@id/textAppName"
+                motion:framePosition="40"
+                android:alpha="0" />
+
+            <!-- Подзаголовок появляется немного позже -->
+            <KeyAttribute
+                motion:motionTarget="@id/textSubtitle"
+                motion:framePosition="60"
+                android:alpha="0" />
+
+        </KeyFrameSet>
+
+    </Transition>
+
+    <!-- Начальное состояние -->
+    <ConstraintSet android:id="@+id/start">
+
+        <Constraint
+            android:id="@id/imageSun"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:alpha="0"
+            android:rotation="0"
+            android:scaleX="0.3"
+            android:scaleY="0.3"
+            motion:layout_constraintStart_toStartOf="parent"
+            motion:layout_constraintEnd_toEndOf="parent"
+            motion:layout_constraintTop_toTopOf="parent"
+            motion:layout_constraintBottom_toBottomOf="parent"
+            motion:layout_constraintVertical_bias="0.75" />
+
+        <Constraint
+            android:id="@id/textAppName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:alpha="0"
+            android:translationY="30dp"
+            motion:layout_constraintTop_toBottomOf="@id/imageSun"
+            motion:layout_constraintStart_toStartOf="parent"
+            motion:layout_constraintEnd_toEndOf="parent" />
+
+        <Constraint
+            android:id="@id/textSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:alpha="0"
+            android:translationY="20dp"
+            motion:layout_constraintTop_toBottomOf="@id/textAppName"
+            motion:layout_constraintStart_toStartOf="parent"
+            motion:layout_constraintEnd_toEndOf="parent" />
+
+    </ConstraintSet>
+
+    <!-- Конечное состояние -->
+    <ConstraintSet android:id="@+id/end">
+
+        <Constraint
+            android:id="@id/imageSun"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:alpha="1"
+            android:rotation="360"
+            android:scaleX="1"
+            android:scaleY="1"
+            motion:layout_constraintStart_toStartOf="parent"
+            motion:layout_constraintEnd_toEndOf="parent"
+            motion:layout_constraintTop_toTopOf="parent"
+            motion:layout_constraintBottom_toBottomOf="parent"
+            motion:layout_constraintVertical_bias="0.35" />
+
+        <Constraint
+            android:id="@id/textAppName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:alpha="1"
+            android:translationY="0dp"
+            motion:layout_constraintTop_toBottomOf="@id/imageSun"
+            motion:layout_constraintStart_toStartOf="parent"
+            motion:layout_constraintEnd_toEndOf="parent" />
+
+        <Constraint
+            android:id="@id/textSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:alpha="1"
+            android:translationY="0dp"
+            motion:layout_constraintTop_toBottomOf="@id/textAppName"
+            motion:layout_constraintStart_toStartOf="parent"
+            motion:layout_constraintEnd_toEndOf="parent" />
+
+    </ConstraintSet>
+
+</MotionScene>
